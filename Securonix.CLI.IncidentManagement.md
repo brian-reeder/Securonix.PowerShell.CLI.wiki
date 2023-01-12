@@ -1144,3 +1144,235 @@ A required API Parameter, enter the name of a Securonix workflow.
 
 ## Links
 [Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
+
+---
+
+# Get-SecuronixThreatActions
+Get a list of available actions.
+
+## Syntax
+```
+Get-SecuronixThreatActions
+    [-Url] <string>
+    [-Token] <string>
+```
+
+## Description
+Get-SecuronixThreatActions makes an API call to the Incident/Get endpoint and retrieves all threat management actions available for an incident.
+
+## Example
+
+### Example 1: Get list of available threat management actions.
+Request
+```
+Get-SecuronixThreatActions -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+```
+Response
+```
+{
+    "status": "OK",
+    "messages": [
+        "test Message 04"
+    ],
+    "result": [
+        "Mark as concern and create incident",
+        "Non-Concern",
+        "Mark in progress (still investigating)"
+    ]
+}
+```
+
+## Parameters
+
+### -Url
+Url endpoint for your Securonix instance.
+It must be in the following format:
+```
+https://<hostname or IPaddress>/Snypr
+```
+### -Token
+An API token to validate access. Use New-SecuronixApiToken to generate a new token.
+
+## Links
+[Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
+
+---
+
+# Update-SecuronixIncident
+Update a securonix incident.
+
+## Syntax
+```
+Update-SecuronixIncident
+    [-Url] <string>
+    [-Token] <string>
+    [-IncidentId] <string>
+    [-ActionName] <string>
+    [-Attributes <hashtable>]
+```
+
+## Description
+Update-SecuronixIncident makes an API call to the Incident/Actions endpoint and updates an incident with the supplied action.
+
+## Example
+
+### Example 1: Take an action
+Request
+```
+Update-SecuronixIncident -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+-IncidentId '10029' -ActionName 'comment' \
+-Attributes @{'comment'='comment message';'username'='jhalpert';'firstname'='Jim';'lastname'='Halpert'}
+```
+Response
+```
+{
+    "status": "OK",
+    "result": "submitted"
+}
+```
+
+## Parameters
+
+### -Url
+Url endpoint for your Securonix instance.
+It must be in the following format:
+```
+https://<hostname or IPaddress>/Snypr
+```
+### -Token
+An API token to validate access. Use New-SecuronixApiToken to generate a new token.
+
+### -IncidentId
+A required API Parameter. Enter the incident id of the incident to update.
+
+### -ActionName
+A required API Parameter. Enter an action that you want to perform for the incident. You can run the Available Threat Actions on an Incident API to view the available actions.
+
+### -Attributes
+Depending on workflow configured in your organization, add the required attributes. Run Confirm-SecuronixIncidentAction, or Get-SecuronixIncidentActions to view all the attributes (required or not).
+
+## Links
+[Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
+
+---
+
+# Add-SecuronixComment
+Add a comment to an incident.
+
+## Syntax
+```
+Add-SecuronixComment
+    [-Url] <string>
+    [-Token] <string>
+    [-IncidentId] <string>
+    [-Comment] <string>
+    [-Username <string>]
+    [-Firstname <string>]
+    [-Lastname <string>]
+```
+
+## Description
+Add-SecuronixComment makes an API call to the Incident/Actions endpoint and adds a comment.
+
+## Example
+
+### Example 1: Take an action
+Request
+```
+Add-SecuronixComment -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+-IncidentId '10029' -Comment 'This is a test'
+```
+Response
+```
+{
+    "status": "OK",
+    "messages": [
+        "Add comment to incident id - [100289]"
+    ],
+    "result": true
+}
+```
+
+## Parameters
+
+### -Url
+Url endpoint for your Securonix instance.
+It must be in the following format:
+```
+https://<hostname or IPaddress>/Snypr
+```
+### -Token
+An API token to validate access. Use New-SecuronixApiToken to generate a new token.
+
+### -IncidentId
+A required API Parameter. Enter the incident id of the incident to update.
+
+### -Comment
+A required parameter. Enter a message to add to an incident.
+
+### -Username
+An optional parameter. Enter the username of the user adding the comment.
+
+### -Firstname
+An optional parameter. Enter the first name of the user adding the comment.
+
+### -Lastname
+An optional parameter. Enter the last name of the user adding the comment.
+
+## Links
+[Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
+
+---
+
+# Update-SecuronixCriticality
+Update an incidents criticality.
+
+## Syntax
+```
+Update-SecuronixCriticality
+    [-Url] <string>
+    [-Token] <string>
+    [-IncidentId] <string>
+    [-Criticality] <string>
+```
+
+## Description
+Update-SecuronixCriticality makes an API call to the Incident/Actions endpoint and updates the incidents criticality.
+
+## Example
+
+### Example 1: Take an action
+Request
+```
+Update-SecuronixCriticality -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+-IncidentId '10029' -Criticality 'low'
+```
+Response
+```
+{
+    "status": "OK",
+    "messages": [
+        "Criticality updated for incidents : [1727657,172992]"
+    ]
+}
+```
+
+## Parameters
+
+### -Url
+Url endpoint for your Securonix instance.
+It must be in the following format:
+```
+https://<hostname or IPaddress>/Snypr
+```
+### -Token
+An API token to validate access. Use New-SecuronixApiToken to generate a new token.
+
+### -IncidentId
+A required API Parameter. Enter the incident id of the incident to update.
+
+### -Criticality
+A required parameter. Enter the new criticality. Possible values: 'none','low','medium','high','custom'.
+
+## Links
+[Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
