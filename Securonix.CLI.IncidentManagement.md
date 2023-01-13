@@ -224,29 +224,28 @@ A required API Parameter, check to see if this action is available for an incide
 [Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
 
 ---
-
-# Confirm-SecuronixIncidentAction
-Get available incident actions.
+# Get-SecuronixChildIncidents
+Get a list of children incidents.
 
 ## Syntax
 ```
-Confirm-SecuronixIncidentAction
+Get-SecuronixChildIncidents
     [-Url] <string>
     [-Token] <string>
-    [-IncidentId] <string>
-    [-Actioname] <string>
+    [-ParentId] <string>
 ```
 
 ## Description
-Confirm-SecuronixIncidentAction makes an API call to the Incident/Get endpoint and checks to see if an actions is possible, and returns with a list of parameters.
+Get-SecuronixChildIncidents makes an API call to the Incident/Get endpoint and retrieves all children incident ids of an incident.
 
 ## Example
 
-### Example 1: Verify Claim as an available action for an incident
+### Example 1: Get list of children incidents.
 
 Request
 ```
-Confirm-SecuronixIncidentAction -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -IncidentId '100107' -ActionName 'Claim'
+Get-SecuronixChildIncidents -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+-ParentId '20019'
 ```
 
 Response
@@ -254,24 +253,18 @@ Response
 {
     "status": "OK",
     "messages": [
-        "Check if action is possible and get list of parameters - Incident Id - [100289], action Name - [CLAIM], - status - [Open]"
+        "Get child case details for incident ID [20019]"
     ],
-    "result": [{
-        "actionDetails": [{
-                "title": "Screen1",
-                "sections": {
-                    "sectionName": "Comments",
-                    "attributes": [{
-                            "displayName": "Comments",
-                            "attributeType": "textarea",
-                            "attribute": "15_Comments",
-                            "required": false
-                    }]
-                }
-        }],
-        "actionName": "CLAIM",
-        "status": "CLAIMED"
-    }]
+    "result": [
+        "20046",
+        "20073",
+        "20100",
+        "20127",
+        "20154",
+        "20181",
+        "20208",
+        "20235"
+    ]
 }
 ```
 
@@ -286,39 +279,36 @@ https://<hostname or IPaddress>/Snypr
 ### -Token
 An API token to validate access. Use New-SecuronixApiToken to generate a new token.
 
-### -IncidentId
-A required API Parameter, enter the target incident id.
-
-### -Actioname
-A required API Parameter, check to see if this action is available for an incident.
+### -ParentId
+A required API Parameter, enter the incident id to view the details.
 
 ## Links
 [Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
 
 ---
 
-# Confirm-SecuronixIncidentAction
-Get available incident actions.
+# Get-SecuronixIncident
+Get incident details.
 
 ## Syntax
 ```
-Confirm-SecuronixIncidentAction
+Get-SecuronixIncident
     [-Url] <string>
     [-Token] <string>
     [-IncidentId] <string>
-    [-Actioname] <string>
 ```
 
 ## Description
-Confirm-SecuronixIncidentAction makes an API call to the Incident/Get endpoint and checks to see if an actions is possible, and returns with a list of parameters.
+Get-SecuronixIncident makes an API call to the Incident/Get endpoint and retrieves all details of an incident.
 
 ## Example
 
-### Example 1: Verify Claim as an available action for an incident
+### Example 1: Get an incident
 
 Request
 ```
-Confirm-SecuronixIncidentAction -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -IncidentId '100107' -ActionName 'Claim'
+Get-SecuronixIncident -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+-IncidentId '100107'
 ```
 
 Response
@@ -326,24 +316,35 @@ Response
 {
     "status": "OK",
     "messages": [
-        "Check if action is possible and get list of parameters - Incident Id - [100289], action Name - [CLAIM], - status - [Open]"
+        "Get incident details for incident ID [100107]"
     ],
-    "result": [{
-        "actionDetails": [{
-                "title": "Screen1",
-                "sections": {
-                    "sectionName": "Comments",
-                    "attributes": [{
-                            "displayName": "Comments",
-                            "attributeType": "textarea",
-                            "attribute": "15_Comments",
-                            "required": false
-                    }]
-                }
-        }],
-        "actionName": "CLAIM",
-        "status": "CLAIMED"
-    }]
+    "result": {
+        "data": {
+            "totalIncidents": 1.0,
+                "incidentItems": [{
+                "violatorText": "Cyndi Converse",
+                "lastUpdateDate": 1566232568502,
+                "violatorId": "96",
+                "incidentType": "Policy",
+                "incidentId": "100107",
+                "incidentStatus": "COMPLETED",
+                "riskscore": 0.0,
+                "assignedUser": "Admin Admin",
+                "priority": "low",
+                "reason": [
+                    "Resource: Symantec Email DLP",
+                    "Policy: Emails with large File attachments",
+                    "Threat: Data egress attempts"
+                ],
+                "violatorSubText": "1096",
+                "entity": "Users",
+                "workflowName": "SOCTeamReview",
+                "url": "DunderMifflin.securonix.com/Snypr/configurableDashboards/view?&type=incident&id=100107",
+                "isWhitelisted": false,
+                "watchlisted": false
+            }]
+        }
+    }
 }
 ```
 
@@ -356,41 +357,37 @@ It must be in the following format:
 https://<hostname or IPaddress>/Snypr
 ```
 ### -Token
-An API token to validate access. Use New-SecuronixApiToken to generate a new token.
+Valid authentication token.
 
 ### -IncidentId
-A required API Parameter, enter the target incident id.
-
-### -Actioname
-A required API Parameter, check to see if this action is available for an incident.
+A required API Parameter, enter the incident id to view the details.
 
 ## Links
 [Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
 
 ---
 
-# Confirm-SecuronixIncidentAction
+# Get-SecuronixIncidentActions
 Get available incident actions.
 
 ## Syntax
 ```
-Confirm-SecuronixIncidentAction
+Get-SecuronixIncidentActions
     [-Url] <string>
     [-Token] <string>
     [-IncidentId] <string>
-    [-Actioname] <string>
 ```
 
 ## Description
-Confirm-SecuronixIncidentAction makes an API call to the Incident/Get endpoint and checks to see if an actions is possible, and returns with a list of parameters.
+Get-SecuronixIncidentActions makes an API call to the incident/Get endpoint and retrieves the actions available for an incident.
 
 ## Example
 
-### Example 1: Verify Claim as an available action for an incident
+### Example 1: Get actions for an incident
 
 Request
 ```
-Confirm-SecuronixIncidentAction -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -IncidentId '100107' -ActionName 'Claim'
+Get-SecuronixIncidentActions -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -IncidentId '100107'
 ```
 
 Response
@@ -398,10 +395,11 @@ Response
 {
     "status": "OK",
     "messages": [
-        "Check if action is possible and get list of parameters - Incident Id - [100289], action Name - [CLAIM], - status - [Open]"
+        "Get possible actions for incident ID [100289], incident status [Open]"
     ],
-    "result": [{
-        "actionDetails": [{
+    "result": [
+        {
+            "actionDetails": [{
                 "title": "Screen1",
                 "sections": {
                     "sectionName": "Comments",
@@ -412,10 +410,121 @@ Response
                             "required": false
                     }]
                 }
-        }],
-        "actionName": "CLAIM",
-        "status": "CLAIMED"
-    }]
+            }],
+            "actionName": "CLAIM",
+            "status": "CLAIMED"
+        },{
+            "actionDetails": [{
+                "title": "Screen1",
+                "sections": {
+                    "sectionName": "Comments",
+                    "attributes": [
+                        {
+                            "displayName": "Business Response",
+                            "attributeType": "dropdown",
+                            "values": [
+                                "Inaccurate alert-User not a HPA",
+                                "Inaccurate alert-inaccurate log data",
+                                "Inaccurate alert-host does not belong to our business",
+                                "Need more information",
+                                "Duplicate alert"
+                            ],
+                            "attribute": "10_Business-Response",
+                            "required": false
+                        },{
+                            "displayName": "Business Justification",
+                            "attributeType": "text",
+                            "attribute": "11_Business-Justification",
+                            "required": false
+                        },{
+                            "displayName": "Remediation Performed",
+                            "attributeType": "text",
+                            "attribute": "12_Remediation-Performed",
+                            "required": false
+                        },{
+                            "displayName": "Business Internal Use",
+                            "attributeType": "text",
+                            "attribute": "13_Business-Internal-Use",
+                            "required": false
+                        },{
+                            "displayName": "Assign To Analyst",
+                            "attributeType": "assignto",
+                            "values": [
+                                {
+                                    "key": "GROUP",
+                                    "value": "Administrators"
+                                },{
+                                    "key": "GROUP",
+                                    "value": "SECURITYOPERATIONS"
+                                },{
+                                    "key": "USER",
+                                    "value": "admin"
+                                },{
+                                    "key": "USER",
+                                    "value": "auditor"
+                                },{
+                                    "key": "USER",
+                                    "value": "useradmin"
+                                },{
+                                    "key": "USER",
+                                    "value": "accessscanner"
+                                },{
+                                    "key": "USER",
+                                    "value": "account08"
+                                },{
+                                    "key": "USER",
+                                    "value": "account10"
+                                },{
+                                    "key": "USER",
+                                    "value": "account06"
+                                },{
+                                    "key": "USER",
+                                    "value": "account07"
+                                },{
+                                    "key": "USER",
+                                    "value": "account02"
+                                },{
+                                    "key": "USER",
+                                    "value": "account09"
+                                },{
+                                    "key": "USER",
+                                    "value": "account01"
+                                },{
+                                    "key": "USER",
+                                    "value": "account05"
+                                },{
+                                    "key": "USER",
+                                    "value": "account03"
+                                },{
+                                    "key": "USER",
+                                    "value": "account04"
+                                }
+                            ],
+                            "attribute": "assigntouserid",
+                            "required": true
+                        }
+                    ]
+                }
+            }],
+            "actionName": "ASSIGN TO ANALYST",
+            "status": "OPEN"
+        },{
+            "actionDetails": [{
+                "title": "Screen1",
+                "sections": {
+                    "sectionName": "Comments",
+                    "attributes": [{
+                        "displayName": "Comments",
+                        "attributeType": "textarea",
+                        "attribute": "15_Comments",
+                        "required": false
+                    }]
+                }
+            }],
+            "actionName": "ASSIGN TO SECOPS",
+            "status": "OPEN"
+        }
+    ]
 }
 ```
 
@@ -431,10 +540,7 @@ https://<hostname or IPaddress>/Snypr
 An API token to validate access. Use New-SecuronixApiToken to generate a new token.
 
 ### -IncidentId
-A required API Parameter, enter the target incident id.
-
-### -Actioname
-A required API Parameter, check to see if this action is available for an incident.
+A required API Parameter, enter the incident id to view available actions.
 
 ## Links
 [Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
