@@ -1201,3 +1201,293 @@ A required API Parameter, enter the name of a Securonix workflow.
 [Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
 
 ---
+
+# Get-SecuronixWorkflowsList
+Get list of workflows.
+
+## Syntax
+```
+Get-SecuronixWorkflowsList
+    [-Url] <string>
+    [-Token] <string>
+```
+
+## Description
+Get-SecuronixWorkflowsList makes an API call to the Incident/Get endpoint and returns with a list of workflows.
+
+## Example
+
+### Example 1: Get a list of all workflows.
+
+Request
+```
+Get-SecuronixWorkflowsList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF'
+```
+
+Response
+```
+{
+    "status": "OK",
+    "messages": [
+        "Get all possible workflows"
+    ],
+    "result": {
+        "workflows": [
+            {
+                "workflow": "SOCTeamReview",
+                "type": "USER",
+                "value": "admin"
+            },{
+                "workflow": "ActivityOutlierWorkflow",
+                "type": "USER",
+                "value": "admin"
+            },{
+                "workflow": "AccessCertificationWorkflow",
+                "type": "USER",
+                "value": "admin"
+            }
+        ]
+    }
+}
+```
+
+## Parameters
+
+### -Url
+Url endpoint for your Securonix instance.
+It must be in the following format:
+```
+https://<hostname or IPaddress>/Snypr
+```
+### -Token
+An API token to validate access. Use New-SecuronixApiToken to generate a new token.
+
+## Links
+[Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
+
+---
+
+# New-SecuronixIncident
+Create a securonix incident.
+
+## Syntax
+```
+New-SecuronixIncident
+    [-Url] <string>
+    [-Token] <string>
+    [-ViolationName] <string>
+    [-DatasourceName] <string>
+    [-EntityType] <string>
+    [-EntityName] <string>
+    [-Workflow] <string>
+    [-Comment <string>]
+    [-EmployeeId <string>]
+    [-Criticality <string>]
+```
+
+## Description
+New-SecuronixIncident makes an API call to the Incident/Actions endpoint and creates a new incident.
+
+## Example
+
+### Example 1: Create a new incident.
+
+Request
+```
+New-SecuronixIncident -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+-ViolationName 'Repeated Visits to Potentially Malicious address' -DatasourceName 'Websense Proxy' \
+-EntityType 'Activityip' -EntityName '134.119.189.29' -Workflow 'SOCTeamReview'
+```
+
+Response
+```
+{
+    "status": "OK",
+    "messages":[
+        "Get incident details for incident ID [100317]"
+    ],
+    "result": {
+        "data": {
+            "totalIncidents": 1.0,
+            "incidentItems": [{
+                "violatorText": "134.119.189.29",
+                "lastUpdateDate": 1566337840264,
+                "violatorId": "134.119.189.29",
+                "incidentType": "Policy",
+                "incidentId": "100317",
+                "incidentStatus": "Open",
+                "riskscore": 3.0,
+                "assignedUser": "Admin Admin",
+                "priority": "low",
+                "reason": [
+                    "Policy: Repeated Visits to Potentially Malicious address",
+                    "Threat: Possible C2 Communication"
+                ],
+                "entity": "Activityip",
+                "workflowName": "SOCTeamReview",
+                "url": "https://saaspocapp2t14wptp.securonix.net/Snypr/configurableDashboards/view?&type=incident&id=100317",
+                "isWhitelisted": false,
+                "watchlisted": false
+            }]
+        }
+    }
+}
+```
+
+## Parameters
+
+### -Url
+Url endpoint for your Securonix instance.
+It must be in the following format:
+```
+https://<hostname or IPaddress>/Snypr
+```
+### -Token
+An API token to validate access. Use New-SecuronixApiToken to generate a new token.
+
+### -IncidentId
+A required API Parameter. Enter the incident id of the incident to update.
+
+### -ViolationName
+A required API Parameter. Enter the violation policy name.
+
+### -DatasourceName
+A required API Parameter. Enter the resource group name.
+
+### -EntityType
+A required API Parameter. Enter any of the following types: Users, Activityaccount, RGActivityaccount, Resources, Activityip.
+
+### -EntityName
+A required API Parameter. Enter the accountname associated with the violation.
+
+### -Workflow
+A required API Parameter. Enter the workflow name.
+
+### -Comment
+An optional API Parameter. Enter an additional comment.
+
+### -EmployeeId
+An optional API Parameter. Enter the employee id.
+
+### -Criticality
+A required parameter. Enter the new criticality. Possible values: 'none','low','medium','high','custom'.
+
+## Links
+[Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
+
+---
+
+# Update-SecuronixCriticality
+Update an incidents criticality.
+
+## Syntax
+```
+Update-SecuronixCriticality
+    [-Url] <string>
+    [-Token] <string>
+    [-IncidentId] <string>
+    [-Criticality] <string>
+```
+
+## Description
+Update-SecuronixCriticality makes an API call to the Incident/Actions endpoint and updates the incidents criticality.
+
+## Example
+
+### Example 1: Take an action
+
+Request
+```
+Update-SecuronixCriticality -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+-IncidentId '10029' -Criticality 'low'
+```
+
+Response
+```
+{
+    "status": "OK",
+    "messages": [
+        "Criticality updated for incidents : [1727657,172992]"
+    ]
+}
+```
+
+## Parameters
+
+### -Url
+Url endpoint for your Securonix instance.
+It must be in the following format:
+```
+https://<hostname or IPaddress>/Snypr
+```
+### -Token
+An API token to validate access. Use New-SecuronixApiToken to generate a new token.
+
+### -IncidentId
+A required API Parameter. Enter the incident id of the incident to update.
+
+### -Criticality
+A required parameter. Enter the new criticality. Possible values: 'none','low','medium','high','custom'.
+
+## Links
+[Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
+
+---
+
+# Update-SecuronixIncident
+Update a securonix incident.
+
+## Syntax
+```
+Update-SecuronixIncident
+    [-Url] <string>
+    [-Token] <string>
+    [-IncidentId] <string>
+    [-ActionName] <string>
+    [-Attributes <hashtable>]
+```
+
+## Description
+Update-SecuronixIncident makes an API call to the Incident/Actions endpoint and updates an incident with the supplied action.
+
+## Example
+
+### Example 1: Take an action
+
+Request
+```
+Update-SecuronixIncident -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+-IncidentId '10029' -ActionName 'comment' \
+-Attributes @{'comment'='comment message';'username'='jhalpert';'firstname'='Jim';'lastname'='Halpert'}
+```
+
+Response
+```
+{
+    "status": "OK",
+    "result": "submitted"
+}
+```
+
+## Parameters
+
+### -Url
+Url endpoint for your Securonix instance.
+It must be in the following format:
+```
+https://<hostname or IPaddress>/Snypr
+```
+### -Token
+An API token to validate access. Use New-SecuronixApiToken to generate a new token.
+
+### -IncidentId
+A required API Parameter. Enter the incident id of the incident to update.
+
+### -ActionName
+A required API Parameter. Enter an action that you want to perform for the incident. You can run the Available Threat Actions on an Incident API to view the available actions.
+
+### -Attributes
+Depending on workflow configured in your organization, add the required attributes. Run Confirm-SecuronixIncidentAction, or Get-SecuronixIncidentActions to view all the attributes (required or not).
+
+## Links
+[Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
