@@ -224,6 +224,7 @@ A required API Parameter, check to see if this action is available for an incide
 [Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
 
 ---
+
 # Get-SecuronixChildIncidents
 Get a list of children incidents.
 
@@ -236,7 +237,7 @@ Get-SecuronixChildIncidents
 ```
 
 ## Description
-Get-SecuronixChildIncidents makes an API call to the Incident/Get endpoint and retrieves all children incident ids of an incident.
+Get-SecuronixChildIncidentListmakes an API call to the Incident/Get endpoint and retrieves all children incident ids of an incident.
 
 ## Example
 
@@ -244,7 +245,7 @@ Get-SecuronixChildIncidents makes an API call to the Incident/Get endpoint and r
 
 Request
 ```
-Get-SecuronixChildIncidents -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+Get-SecuronixChildIncidentList-Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
 -ParentId '20019'
 ```
 
@@ -367,19 +368,19 @@ A required API Parameter, enter the incident id to view the details.
 
 ---
 
-# Get-SecuronixIncidentActions
+# Get-SecuronixIncidentActionList
 Get available incident actions.
 
 ## Syntax
 ```
-Get-SecuronixIncidentActions
+Get-SecuronixIncidentActionList
     [-Url] <string>
     [-Token] <string>
     [-IncidentId] <string>
 ```
 
 ## Description
-Get-SecuronixIncidentActions makes an API call to the incident/Get endpoint and retrieves the actions available for an incident.
+Get-SecuronixIncidentActionList makes an API call to the incident/Get endpoint and retrieves the actions available for an incident.
 
 ## Example
 
@@ -387,7 +388,7 @@ Get-SecuronixIncidentActions makes an API call to the incident/Get endpoint and 
 
 Request
 ```
-Get-SecuronixIncidentActions -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -IncidentId '100107'
+Get-SecuronixIncidentActionList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -IncidentId '100107'
 ```
 
 Response
@@ -626,7 +627,7 @@ Get-SecuronixIncidentAPIResponse
     [-type] <string>
 ```
 
-Get-SecuronixIncident, Get-SecuronixIncidentStatus, Get-SecuronixIncidentWorkflowName, Get-SecuronixIncidentActions, Get-SecuronixChildIncidents, Get-SecuronixIncidentActivityHistory
+Get-SecuronixIncident, Get-SecuronixIncidentStatus, Get-SecuronixIncidentWorkflowName, Get-SecuronixIncidentActionList, Get-SecuronixChildIncidents, Get-SecuronixIncidentActivityHistory
 ```
 Get-SecuronixIncidentAPIResponse
     [-Url] <string>
@@ -660,7 +661,7 @@ Get-SecuronixIncidentAPIResponse
     [-offset <int>]
 ```
 
-Get-SecuronixWorkflowDetails, Get-SecuronixWorkflowDefaultAssignee
+Get-SecuronixWorkflowDefinition, Get-SecuronixWorkflowDefaultAssignee
 ```
 Get-SecuronixIncidentAPIResponse
     [-Url] <string>
@@ -1093,18 +1094,18 @@ A required API Parameter, enter the incident id to view the workflow name.
 
 ---
 
-# Get-SecuronixThreatActions
+# Get-SecuronixThreatActionList
 Get a list of available actions.
 
 ## Syntax
 ```
-Get-SecuronixThreatActions
+Get-SecuronixThreatActionList
     [-Url] <string>
     [-Token] <string>
 ```
 
 ## Description
-Get-SecuronixThreatActions makes an API call to the Incident/Get endpoint and retrieves all threat management actions available for an incident.
+Get-SecuronixThreatActionList makes an API call to the Incident/Get endpoint and retrieves all threat management actions available for an incident.
 
 ## Example
 
@@ -1112,7 +1113,7 @@ Get-SecuronixThreatActions makes an API call to the Incident/Get endpoint and re
 
 Request
 ```
-Get-SecuronixThreatActions -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+Get-SecuronixThreatActionList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
 ```
 
 Response
@@ -1203,19 +1204,19 @@ A required API Parameter, enter the name of a Securonix workflow.
 
 ---
 
-# Get-SecuronixWorkflowDetails
+# Get-SecuronixWorkflowDefinition
 Get details of a workflow.
 
 ## Syntax
 ```
-Get-SecuronixWorkflowDetails
+Get-SecuronixWorkflowDefinition
     [-Url] <string>
     [-Token] <string>
     [-WorkflowName] <string>
 ```
 
 ## Description
-Get-SecuronixWorkflowDetails makes an API call to the Incident/Get endpoint and returns with the details for the specified workflow.
+Get-SecuronixWorkflowDefinition makes an API call to the Incident/Get endpoint and returns with the details for the specified workflow.
 
 ## Example
 
@@ -1223,7 +1224,7 @@ Get-SecuronixWorkflowDetails makes an API call to the Incident/Get endpoint and 
 
 Request
 ```
-Get-SecuronixWorkflowDetails -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+Get-SecuronixWorkflowDefinition -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
 -WorkflowName 'SOCTeamReview'
 ```
 
@@ -1593,7 +1594,7 @@ A required API Parameter. Enter the incident id of the incident to update.
 A required API Parameter. Enter an action that you want to perform for the incident. You can run the Available Threat Actions on an Incident API to view the available actions.
 
 ### -Attributes
-Depending on workflow configured in your organization, add the required attributes. Run Confirm-SecuronixIncidentAction, or Get-SecuronixIncidentActions to view all the attributes (required or not).
+Depending on workflow configured in your organization, add the required attributes. Run Confirm-SecuronixIncidentAction, or Get-SecuronixIncidentActionList to view all the attributes (required or not).
 
 ## Links
 [Securonix 6.4 REST API Categories - Incident Management](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#IncidentManagement)
