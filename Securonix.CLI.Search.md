@@ -1,29 +1,28 @@
-# Get-SecuronixActivityEvents
+# Get-SecuronixActivityEventsList
 Get a list of entries in the activity index.
 
 ## Syntax
 ```
-Get-SecuronixActivityEvents
+Get-SecuronixActivityEventsList
     [-Url] <string>
     [-Token] <string>
     [-TimeStart] <string>
     [-TimeEnd] <string>
     [[-Query] <string>]
     [-TimeZone <string>]
-    [-PrettyJson <string>]
     [-Max <int>]
     [-QueryId <string>]
 ```
 
 ## Description
-Get-SecuronixActivityEvents prepares API parameters and queries the Securonix activity index. If any events are matched, they will be returned by the API in groups of 1000 if Max is not supplied.
+Get-SecuronixActivityEventsList prepares API parameters and queries the Securonix activity index. If any events are matched, they will be returned by the API in groups of 1000 if Max is not supplied.
 
 ## Examples
 
 ### Example 1: Get events for the admin user.
 Request
 ```
-Get-SecuronixActivityEvents -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+Get-SecuronixActivityEventsList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
 -TimeStart '01/02/2008 00:00:00' -TimeEnd '01/03/2008 00:00:00' \
 -Query 'accountname="admin"' -Max 10000
 ```
@@ -514,48 +513,6 @@ A spotter query to be processed by Securonix. Valid indexes are: activity, viola
 
 ---
 
-# Get-SecuronixRiskScorecard
-Get a list of entries in the riskscore index.
-
-## Syntax
-```
-Get-SecuronixRiskScorecard
-    [-Url] <string>
-    [-Token] <string>
-    [[-Query] <string>]
-```
-
-## Description
-Get-SecuronixRiskScorecard prepares API parameters and queries the Securonix riskscore index.
-
-## Examples
-
-### Example 1: Get risk score for a user with employeeid 1082
-Request
-```
-Get-SecuronixRiskScorecard -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
--Query 'violator = "Users" AND employeeid = "1082"'
-```
-
-## Parameters
-
-### -Url
-Url endpoint for your Securonix instance.
-It must be in the following format:
-```
-https://<hostname or IPaddress>/Snypr
-```
-### -Token
-Valid authentication token.
-
-### -Query
-A spotter query to be processed by Securonix. Valid indexes are: activity, violation, users, asset, geolocation, lookup, riskscore, riskscorehistory.
-
-## Links
-[Securonix 6.4 REST API Categories - Risk History](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#RiskHistory)
-
----
-
 # Get-SecuronixRiskHistory
 Get a list of entries in the riskscorehistory index.
 
@@ -577,6 +534,48 @@ Request
 ```
 Get-SecuronixRiskHistory -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
 -Query 'employeeid = "1129"'
+```
+
+## Parameters
+
+### -Url
+Url endpoint for your Securonix instance.
+It must be in the following format:
+```
+https://<hostname or IPaddress>/Snypr
+```
+### -Token
+Valid authentication token.
+
+### -Query
+A spotter query to be processed by Securonix. Valid indexes are: activity, violation, users, asset, geolocation, lookup, riskscore, riskscorehistory.
+
+## Links
+[Securonix 6.4 REST API Categories - Risk History](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#RiskHistory)
+
+---
+
+# Get-SecuronixRiskScorecard
+Get a list of entries in the riskscore index.
+
+## Syntax
+```
+Get-SecuronixRiskScorecard
+    [-Url] <string>
+    [-Token] <string>
+    [[-Query] <string>]
+```
+
+## Description
+Get-SecuronixRiskScorecard prepares API parameters and queries the Securonix riskscore index.
+
+## Examples
+
+### Example 1: Get risk score for a user with employeeid 1082
+Request
+```
+Get-SecuronixRiskScorecard -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+-Query 'violator = "Users" AND employeeid = "1082"'
 ```
 
 ## Parameters
@@ -887,25 +886,24 @@ A spotter query to be processed by Securonix. Valid indexes are: activity, viola
 
 ---
 
-# Get-SecuronixViolationEvents
+# Get-SecuronixViolationEventsList
 Get a list of entries in the violation index.
 
 ## Syntax
 ```
-Get-SecuronixViolationEvents
+Get-SecuronixViolationEventsList
     [-Url] <string>
     [-Token] <string>
     [-TimeStart] <string>
     [-TimeEnd] <string>
     [[-Query] <string>]
     [-TimeZone <string>]
-    [-PrettyJson <string>]
     [-Max <int>]
     [-QueryId <string>]
 ```
 
 ## Description
-Get-SecuronixViolationEvents prepares API parameters and queries the Securonix violation index.
+Get-SecuronixViolationEventsList prepares API parameters and queries the Securonix violation index.
 
 ## Examples
 
@@ -913,7 +911,7 @@ Get-SecuronixViolationEvents prepares API parameters and queries the Securonix v
 
 Request
 ```
-Get-SecuronixViolationEvents -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+Get-SecuronixViolationEventsList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
 -TimeStart '08/19/2019 00:00:00' -TimeEnd '08/19/2019 23:59:59' \
 -Query 'policyname="Email sent to self"'
 ```
@@ -990,7 +988,7 @@ Response
 
 Request
 ```
-Get-SecuronixViolationEvents -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+Get-SecuronixViolationEventsList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
 -TimeStart '1566190800' -TimeEnd '1566277199' \
 -Query 'policyname="Email sent to self"'
 ```
@@ -1049,7 +1047,8 @@ Get-SecuronixWatchlistData makes an API call to the watchlist index in Spotter t
 ### Example 1: Get a list of entries in the "Flight Risk Users" watchlist.
 Request
 ```
-Get-SecuronixWatchlistData -Url "DunderMifflin.securonix.com/Snypr" -Token "12345678-90AB-CDEF-1234-567890ABCDEF" -Query "watchlistname=`"Flight Risk Users`""
+Get-SecuronixWatchlistData -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' \
+-Query 'watchlistname="Flight Risk Users"'
 ```
 
 Response
@@ -1171,7 +1170,7 @@ Response
                 }
             ]
         }
-    }] 
+    }],
     "from": "1533842667887", 
     "offset": "1000", 
     "query": "index=watchlist AND watchlistname=\"Flight Risk Users\"", 
@@ -1205,47 +1204,45 @@ A spotter query to be processed by Securonix. Valid indexes are: activity, viola
 
 ---
 
-# Get-SecuronixSearchAPIResponse
+# Invoke-SecuronixSearchApi
 Get a list of entries in the violation index.
 
 ## Syntax
 ```
-Get-SecuronixSearchAPIResponse
+Invoke-SecuronixSearchApi
     -Url <string>
     -Token <string>
     -query <string>
 ```
 
-Get-SecuronixActivityEvents
+Get-SecuronixActivityEventsList
 ```
-Get-SecuronixSearchAPIResponse
+Invoke-SecuronixSearchApi
     -Url <string>
     -Token <string>
     -query <string>
     -eventtime_from <string>
     -eventtime_to <string>
     [-tz <string>]
-    [-prettyJson]
     [-max <int>]
     [-queryId]
 ```
 
-Get-SecuronixViolationEvents
+Get-SecuronixViolationEventsList
 ```
-Get-SecuronixSearchAPIResponse
+Invoke-SecuronixSearchApi
     -Url <string>
     -Token <string>
     -query <string>
     -generationtime_from <string>
     -generationtime_to <string>
     [-tz <string>]
-    [-prettyJson]
     [-max <int>]
     [-queryId]
 ```
 
 ## Description
-Get-SecuronixSearchAPIResponse prepares API parameters and queries the Securonix violation index.
+Invoke-SecuronixSearchApi prepares API parameters and queries the Securonix violation index.
 
 ## Parameters
 
