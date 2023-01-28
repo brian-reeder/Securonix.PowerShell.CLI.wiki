@@ -1,27 +1,102 @@
-# Get-SecuronixThreats
+# Get-SecuronixEntityThreatModel
+Get an entities threat model.
+
+## Syntax
+```
+Get-SecuronixEntityThreatModel
+    [-Url] <string>
+    [-Token] <string>]
+    [-DocumentId] <string>
+    [-TenantName <string>]
+```
+
+## Description
+Get-SecuronixEntityThreatModel makes an API call to the sccWidget/GetEntityThreatDetails Securonix Web API with the supplied parameters. If the token and parameters are valid, the API responds with an object containing the entities threat model and policies violated.
+
+## Examples
+
+### Example 1: Get Details for a single tenant environment.
+Request
+```
+Get-SecuronixEntityThreatModel -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -DocumentId '2^~A^~7|NULL|AW2385^~C^~1^~EP^~66)'
+```
+
+Response
+```
+{
+    "Response": {
+        "Total records": 1,
+        "threats": [{
+            "tenantid": 2,
+            "tenantname": "India",
+            "violator": "Activityaccount",
+            "entityid": "AW2385",
+            "resourcegroupname": "ADEventDataSecond28Oct2020",
+            "threatname": "TM - Catch all activity accounts on 2nd AD Data set 28 Oct 2020",
+            "category": "ALERT",
+            "resourcename": "ADEVENTDATASECOND28OCT2020",
+            "generationtime": "Wed, 28 Oct 2020 @ 07:25:40 AM",
+            "generationtime_epoch": 1603887940344,
+            "policies": [
+                "Test_IEE_ActivityAccount",
+                "Test_IEE_NetworkAddress"
+            ]
+        }]
+    }
+}
+```
+
+### Example 2: Get details for a MSSP environment
+```
+Get-SecuronixEntityThreatModel -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -DocumentId '2^~A^~7|NULL|AW2385^~C^~1^~EP^~66)' -TenantName 'PA-Scranton'
+```
+
+## Parameters
+
+### -Url
+Url endpoint for your Securonix instance.
+It must be in the following format:
+```
+https://<hostname or IPaddress>/Snypr
+```
+### -Token
+Valid authentication token.
+
+### -DocumentId
+A required API Parameter, enter a RiskScore document ID.
+
+### -TenantName
+Enter the name of the tenant the threat model belongs to. This parameter is optional for non-MSSP.
+
+## Links
+[Securonix 6.4 REST API Categories - Security Command Center ](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#SecurityCommandCenterEndpoints)
+
+---
+
+# Get-SecuronixThreatList
 Get a list of threats from Securonix.
 
 ## Syntax
 ```
-Get-SecuronixThreats
-    [[-Url]<string>]
-    [[-Token]<string>]
-    [[-TimeStart]<string>]
-    [[-TimeEnd]<string>]
+Get-SecuronixThreatList
+    [-Url] <string>
+    [-Token] <string>
+    [-TimeStart] <string>
+    [-TimeEnd] <string>
     [-Offset <int>]
     [-Max <int>]
     [-TenantName <string>]
 ```
 
 ## Description
-Get-SecuronixThreats makes an API call to the sccWidget/GetThreats Securonix Web API with the supplied parameters. If the token and parameters are valid, the API responds with an object containing a list of threats.
+Get-SecuronixThreatList makes an API call to the sccWidget/GetThreats Securonix Web API with the supplied parameters. If the token and parameters are valid, the API responds with an object containing a list of threats.
 
 ## Examples
 
 ### Example 1: Get Threats for a single tenant environment.
 Request
 ```
-Get-SecuronixThreats -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -TimeStart 299721600 -TimeEnd 299807999
+Get-SecuronixThreatList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -TimeStart 299721600 -TimeEnd 299807999
 ```
 
 Response
@@ -54,7 +129,7 @@ Response
 
 ### Example 2: Get threats for a MSSP environment
 ```
-Get-SecuronixThreats -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -TimeStart 299721600 -TimeEnd 299807999 -TenantName 'PA-Scranton'
+Get-SecuronixThreatList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -TimeStart 299721600 -TimeEnd 299807999 -TenantName 'PA-Scranton'
 ```
 
 ## Parameters
@@ -85,91 +160,16 @@ Enter the name of the tenant the threat model belongs to. This parameter is opti
 
 
 ## Links
-[Securonix 6.4 REST API Categories - Security Command Center](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#SecurityCommandCenterEndpoints)
+[Securonix 6.4 REST API Categories - Security Command Center ](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#SecurityCommandCenterEndpoints)
 
 ---
 
-# Get-SecuronixEntityThreatDetails
-Get an entities threat model.
-
-## Syntax
-```
-Get-SecuronixEntityThreatDetails
-    [[-Url]<string>]
-    [[-Token]<string>]
-    [[-DocumentId]<string>]
-    [-TenantName <string>]
-```
-
-## Description
-Get-SecuronixThreats makes an API call to the sccWidget/GetEntityThreatDetails Securonix Web API with the supplied parameters. If the token and parameters are valid, the API responds with an object containing the entities threat model and policies violated.
-
-## Examples
-
-### Example 1: Get Details for a single tenant environment.
-Request
-```
-Get-SecuronixEntityThreatDetails -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -DocumentId '2^~A^~7|NULL|AW2385^~C^~1^~EP^~66)'
-```
-
-Response
-```
-{
-    "Response": {
-        "Total records": 1,
-        "threats": [{
-            "tenantid": 2,
-            "tenantname": "India",
-            "violator": "Activityaccount",
-            "entityid": "AW2385",
-            "resourcegroupname": "ADEventDataSecond28Oct2020",
-            "threatname": "TM - Catch all activity accounts on 2nd AD Data set 28 Oct 2020",
-            "category": "ALERT",
-            "resourcename": "ADEVENTDATASECOND28OCT2020",
-            "generationtime": "Wed, 28 Oct 2020 @ 07:25:40 AM",
-            "generationtime_epoch": 1603887940344,
-            "policies": [
-                "Test_IEE_ActivityAccount",
-                "Test_IEE_NetworkAddress"
-            ]
-        }]
-    }
-}
-```
-
-### Example 2: Get details for a MSSP environment
-```
-Get-SecuronixEntityThreatDetails -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -DocumentId '2^~A^~7|NULL|AW2385^~C^~1^~EP^~66)' -TenantName 'PA-Scranton'
-```
-
-## Parameters
-
-### -Url
-Url endpoint for your Securonix instance.
-It must be in the following format:
-```
-https://<hostname or IPaddress>/Snypr
-```
-### -Token
-Valid authentication token.
-
-### -DocumentId
-A required API Parameter, enter a RiskScore document ID.
-
-### -TenantName
-Enter the name of the tenant the threat model belongs to. This parameter is optional for non-MSSP.
-
-## Links
-[Securonix 6.4 REST API Categories - Security Command Center](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#SecurityCommandCenterEndpoints)
-
----
-
-# Get-SecuronixTopThreats
+# Get-SecuronixTopThreatsList
 Get a list of top threats from Securonix.
 
 ## Syntax
 ```
-Get-SecuronixTopThreats
+Get-SecuronixTopThreatsList
     [[-Url]<string>]
     [[-Token]<string>]
     [[-Days]<int>]
@@ -178,7 +178,7 @@ Get-SecuronixTopThreats
 ```
 
 ```
-Get-SecuronixTopThreats
+Get-SecuronixTopThreatsList
     [[-Url]<string>]
     [[-Token]<string>]
     [[-Hours]<int>]
@@ -187,14 +187,14 @@ Get-SecuronixTopThreats
 ```
 
 ## Description
-Get-SecuronixThreats makes an API call to the sccWidget/GetTopThreats Securonix Web API with the supplied parameters. If the token and parameters are valid, the API responds with an object containing a list of top threats for the supplied time range.
+Get-SecuronixThreatsList makes an API call to the sccWidget/GetTopThreats Securonix Web API with the supplied parameters. If the token and parameters are valid, the API responds with an object containing a list of top threats for the supplied time range.
 
 ## Examples
 
 ### Example 1: Get Top Threats for last 90 days.
 Request
 ```
-Get-SecuronixTopThreats -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Days 90
+Get-SecuronixTopThreatsList-Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Days 90
 ```
 
 Response
@@ -229,7 +229,7 @@ Response
 
 ### Example 2: Get Top Threats for last 12 Hours.
 ```
-Get-SecuronixTopThreats -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Hours 12 -Max 10
+Get-SecuronixTopThreatsList-Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Hours 12 -Max 10
 ```
 
 ## Parameters
@@ -256,16 +256,16 @@ An optional API Parameter, used for pagination of the request.
 An optional API Parameter, enter maximum number of records the API will display.
 
 ## Links
-[Securonix 6.4 REST API Categories - TopN](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#TopN)
+[Securonix 6.4 REST API Categories - TopN ](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#TopN)
 
 ---
 
-# Get-SecuronixTopViolations
+# Get-SecuronixTopViolationsList
 Get a list of top threats from Securonix.
 
 ## Syntax
 ```
-Get-SecuronixTopViolations
+Get-SecuronixTopViolationsList
     [[-Url]<string>]
     [[-Token]<string>]
     [[-Days]<int>]
@@ -274,7 +274,7 @@ Get-SecuronixTopViolations
 ```
 
 ```
-Get-SecuronixTopViolations
+Get-SecuronixTopViolationsList
     [[-Url]<string>]
     [[-Token]<string>]
     [[-Hours]<int>]
@@ -283,14 +283,14 @@ Get-SecuronixTopViolations
 ```
 
 ## Description
-Get-SecuronixTopViolations makes an API call to the sccWidget/GetTopViolations Securonix Web API with the supplied parameters. If the token and parameters are valid, the API responds with an object containing a list of top violations for the supplied time range.
+Get-SecuronixTopViolationsList makes an API call to the sccWidget/GetTopViolations Securonix Web API with the supplied parameters. If the token and parameters are valid, the API responds with an object containing a list of top violations for the supplied time range.
 
 ## Examples
 
 ### Example 1: Get Top Threats for last 90 days.
 Request
 ```
-Get-SecuronixTopViolations -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Days 90
+Get-SecuronixTopViolationsList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Days 90
 ```
 
 Response
@@ -331,7 +331,7 @@ Response
 
 ### Example 2: Get Top Threats for last 12 Hours.
 ```
-Get-SecuronixTopViolations -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Hours 12 -Max 10
+Get-SecuronixTopViolationsList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Hours 12 -Max 10
 ```
 
 ## Parameters
@@ -358,16 +358,16 @@ An optional API Parameter, used for pagination of the request.
 An optional API Parameter, enter maximum number of records the API will display.
 
 ## Links
-[Securonix 6.4 REST API Categories - TopN](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#TopN)
+[Securonix 6.4 REST API Categories - TopN ](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#TopN)
 
 ---
 
-# Get-SecuronixTopViolators
+# Get-SecuronixTopViolatorsList
 Get a list of top violators from the Securonix Command Center.
 
 ## Syntax
 ```
-Get-SecuronixTopViolators
+Get-SecuronixTopViolatorsList
     [[-Url]<string>]
     [[-Token]<string>]
     [[-Days]<int>]
@@ -376,7 +376,7 @@ Get-SecuronixTopViolators
 ```
 
 ```
-Get-SecuronixTopViolators
+Get-SecuronixTopViolatorsList
     [[-Url]<string>]
     [[-Token]<string>]
     [[-Hours]<int>]
@@ -385,14 +385,14 @@ Get-SecuronixTopViolators
 ```
 
 ## Description
-Get-SecuronixTopViolators makes an API call to the sccWidget/GetTopViolators Securonix Web API with the supplied parameters. If the token and parameters are valid, the API responds with an object containing a list of top violations for the supplied time range.
+Get-SecuronixTopViolatorsList makes an API call to the sccWidget/GetTopViolators Securonix Web API with the supplied parameters. If the token and parameters are valid, the API responds with an object containing a list of top violations for the supplied time range.
 
 ## Examples
 
 ### Example 1: Get Top Violators for last 90 days.
 Request
 ```
-Get-SecuronixTopViolators -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Days 90
+Get-SecuronixTopViolatorsList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Days 90
 ```
 
 Response
@@ -425,12 +425,12 @@ Response
 
 ### Example 2: Get Top Violators for last 12 Hours.
 ```
-Get-SecuronixTopViolators -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Hours 12 -Max 10
+Get-SecuronixTopViolatorsList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Hours 12 -Max 10
 ```
 
 ### Example 3: Get Top Violators for a User in the last 7 days.
 ```
-Get-SecuronixTopViolators -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Days 7 -Max 10 -Name 'Jim Halpert'
+Get-SecuronixTopViolatorsList -Url 'DunderMifflin.securonix.com/Snypr' -Token '12345678-90AB-CDEF-1234-567890ABCDEF' -Days 7 -Max 10 -Name 'Jim Halpert'
 ```
 
 ## Parameters
@@ -460,4 +460,4 @@ An optional API Parameter, enter maximum number of records the API will display.
 An optional API Parameter, enter the name of the user to view related Top Violators.
 
 ## Links
-[Securonix 6.4 REST API Categories - TopN](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#TopN)
+[Securonix 6.4 REST API Categories - TopN ](https://documentation.securonix.com/onlinedoc/Content/6.4%20Cloud/Content/SNYPR%206.4/6.4%20Guides/Web%20Services/6.4_REST%20API%20Categories.htm#TopN)
